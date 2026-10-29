@@ -92,9 +92,12 @@ body {
 }
 
 section {
-    height: 710px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1440 / 710;
 
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url(assets/LaPazzaGioia_11.jpg); 
+    background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/LaPazzaGioia_11.png");
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 }
