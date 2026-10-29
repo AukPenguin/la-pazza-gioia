@@ -5,8 +5,6 @@
 
 body {
     margin: 0;
-    height: 100vh;
-    width: 100vw;
     background-color: #2b2826;
 }
 
@@ -39,8 +37,9 @@ body {
 
     flex: 1;
 
-    a:first-child {
-        flex: 1;
+    div {
+        margin-left: auto;
+        padding-left: 2vw;
     }
 
     .header-logo {
@@ -95,7 +94,7 @@ body {
 section {
     height: 710px;
 
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url(assets/LaPazzaGioia_11.jpg);
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url(assets/LaPazzaGioia_11.jpg); 
     background-size: cover;
     background-position: center;
 }
