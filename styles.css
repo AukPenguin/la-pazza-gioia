@@ -1,3 +1,9 @@
+@font-face {
+    font-family: 'Freight-sans-pro';
+    src: url(assets/freight-sans-pro.ttf) format(truetype);
+    font-weight: 400;
+}
+
 :root {
 
     --page-padding: 4vw;
@@ -6,6 +12,8 @@
 body {
     margin: 0;
     background-color: #2b2826;
+
+    font-family: Freight-sans-pro, sans-serif;
 }
 
 .header {
@@ -91,12 +99,51 @@ body {
     }
 }
 
-section {
+.background-image11 {
     width: 100%;
     height: auto;
     aspect-ratio: 1440 / 710;
 
     background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/LaPazzaGioia_11.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.description-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.description {
+    display: grid;
+    width: 500px;
+    
+    text-align: center;
+    color: white;
+    
+    h3 {
+        font-size: 20pt;
+    }
+
+    p:first-child {
+        font-size: 10pt;
+    }
+}
+
+.description-text {
+    font-size: 15pt;
+    font-weight: 400;
+    line-height: 26px;
+}
+
+.background-image14 {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1440 / 710;
+
+    background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/LaPazzaGioia_14.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
