@@ -1,6 +1,6 @@
 @font-face {
-    font-family: 'Freight-sans-pro';
-    src: url(assets/freight-sans-pro.ttf) format(truetype);
+    font-family: 'Fira-sans';
+    src: url(assets/FiraSans-Regular.ttf) format(truetype);
     font-weight: 400;
 }
 
@@ -13,7 +13,7 @@ body {
     margin: 0;
     background-color: #2b2826;
 
-    font-family: Freight-sans-pro, sans-serif;
+    font-family: Fira-sans, Helvetica, Arial, sans-serif;
 }
 
 .header {
@@ -80,7 +80,7 @@ body {
         margin: 0 40px;
     }
 
-    a {
+    #booking {
         padding: 16px;
         padding-bottom: 14px;
 
@@ -114,6 +114,8 @@ body {
     display: flex;
     justify-content: center;
     width: 100%;
+
+    margin: 100px 0;
 }
 
 .description {
@@ -129,6 +131,27 @@ body {
 
     p:first-child {
         font-size: 10pt;
+    }
+
+    a {
+        width: max-content;
+        justify-self: center;
+
+        padding: 16px;
+        padding-bottom: 14px;
+
+        letter-spacing: 1.5px;
+        font-weight: bold;
+        font-size: 7pt;
+
+        color: white;
+        text-decoration: none;
+        border: 2px solid white;
+
+        &:hover {
+            color: black;
+            background-color: white;
+        }
     }
 }
 
@@ -147,4 +170,18 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+}
+
+.menu-container {
+    display: flex;
+    height: 60vh;
+
+    padding: 50px 0 0;
+
+    background-color: #d1c9bd;
+
+    h1 {
+        font-size: 44pt;
+        font-family: Helvetica, Arial, sans-serif;
+    }
 }
