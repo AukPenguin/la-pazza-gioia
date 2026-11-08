@@ -4,6 +4,12 @@
     font-weight: 400;
 }
 
+@font-face {
+    font-family: 'Utile-display';
+    src: url(assets/UtileDisplay-Regular.otf) format(truetype);
+    font-weight: 400;
+}
+
 :root {
 
     --page-padding: 4vw;
@@ -64,7 +70,7 @@ body {
             color: white;
             text-decoration: none;
 
-            font-size: 14pt;
+            font-size: 12pt;
             font-weight: 200;
         }
     }
@@ -85,8 +91,8 @@ body {
         padding-bottom: 14px;
 
         letter-spacing: 1.5px;
-        font-weight: bold;
-        font-size: 7pt;
+        font-weight: 700;
+        font-size: 8pt;
 
         color: white;
         text-decoration: none;
@@ -101,8 +107,7 @@ body {
 
 .background-image11 {
     width: 100%;
-    height: auto;
-    aspect-ratio: 1440 / 710;
+    height: 65vh;
 
     background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/LaPazzaGioia_11.png");
     background-size: cover;
@@ -115,18 +120,24 @@ body {
     justify-content: center;
     width: 100%;
 
-    margin: 100px 0;
+    padding: clamp(20px, 22vh, 280px) 0;
 }
 
 .description {
     display: grid;
-    width: 500px;
+    box-sizing: border-box;
+    width: min(700px, calc(100% - 40px));
+    padding-inline: clamp(0px, 4vw, 64px);
     
     text-align: center;
     color: white;
     
-    h3 {
-        font-size: 20pt;
+    h1 {
+        font-family: 'Utile-display';
+        font-size: 28pt;
+        font-weight: 200;
+
+        margin-top: 0;
     }
 
     p:first-child {
@@ -163,8 +174,7 @@ body {
 
 .background-image14 {
     width: 100%;
-    height: auto;
-    aspect-ratio: 1440 / 710;
+    height: 65vh;
 
     background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/LaPazzaGioia_14.png");
     background-size: cover;
