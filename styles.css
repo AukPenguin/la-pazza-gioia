@@ -276,17 +276,14 @@ body {
         justify-content: center;
         box-sizing: border-box;
 
-        inset: 0;
+        inset: calc(68px + 12vw) 0 0;
         z-index: 55;
-        max-height: 100vh;
-        max-height: 100dvh;
-        overflow-y: auto;
+        overflow: auto;
 
         gap: 42px;
-        padding-top: 64px;
-        padding-bottom: 4dvh;
+        padding-top: min(64px, 4vh);
         background-color: #d1c9bd;
-        justify-content: center;
+        justify-content: flex-start;
     }
 
     .menu-toggle:checked ~ .header-menu {
@@ -296,20 +293,20 @@ body {
     .nav-menu {
         flex-direction: column;
         align-items: center;
-        gap: min(42px, 4dvh);
+        gap: min(42px, 4vh);
 
         margin: 0;
         padding: 0;
 
         a {
             color: black;
-            font-size: 28pt;
+            font-size: min(28pt, 4vh);
         }
     }
 
     .header-actions {
         flex-direction: column;
-        gap: min(98px, 6dvh);
+        gap: min(98px, 6vh);
 
         .social-icon {
             width: 24px;
