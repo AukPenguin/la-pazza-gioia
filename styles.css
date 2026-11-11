@@ -203,6 +203,15 @@ body {
 @media (max-width: 900px) {
     .header {
         justify-content: space-between;
+        padding: 6vw;
+    }
+
+    .header:has(.menu-toggle:checked) {
+        background-color: #d1c9bd;
+    }
+
+    .header-logo {
+        max-height: 68px;
     }
 
     .menu-toggle {
@@ -239,6 +248,15 @@ body {
         }
     }
 
+    body:has(.menu-toggle:checked) {
+        overflow: hidden;
+    }
+
+    .header-logo {
+        position: relative;
+        z-index: 56;
+    }
+
     .menu-toggle:checked ~ .burger span {
         background-color: black;
     }
@@ -265,8 +283,10 @@ body {
         overflow-y: auto;
 
         gap: 42px;
-        padding-block: 60px;
+        padding-top: 64px;
+        padding-bottom: 4dvh;
         background-color: #d1c9bd;
+        justify-content: center;
     }
 
     .menu-toggle:checked ~ .header-menu {
@@ -276,20 +296,20 @@ body {
     .nav-menu {
         flex-direction: column;
         align-items: center;
-        gap: 42px;
+        gap: min(42px, 4dvh);
 
         margin: 0;
         padding: 0;
 
         a {
             color: black;
-            font-size: clamp(10pt, 6vh, 48px);
+            font-size: 28pt;
         }
     }
 
     .header-actions {
         flex-direction: column;
-        gap: 98px;
+        gap: min(98px, 6dvh);
 
         .social-icon {
             width: 24px;
