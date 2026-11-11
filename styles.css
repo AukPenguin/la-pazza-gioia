@@ -58,7 +58,7 @@ body {
 
 .nav-menu {
     display: flex;
-    gap: 24px;
+    gap: 16px;
 
     margin-left: auto;
     padding-left: 2vw;
@@ -72,8 +72,7 @@ body {
     }
 }
 
-.burger,
-.menu-toggle {
+.burger, .menu-toggle {
     display: none;
 }
 
@@ -84,17 +83,16 @@ body {
     justify-content: flex-end;
 
     svg {
-        margin: 0 40px;
+        margin: 0 30px;
     }
 
     #booking {
-        padding: 16px;
-        padding-bottom: 14px;
+        padding: 16px 18px 14px;
         text-wrap: nowrap;
 
         letter-spacing: 1.5px;
         font-weight: 700;
-        font-size: 8pt;
+        font-size: 8.5pt;
 
         color: white;
         text-decoration: none;
@@ -122,14 +120,13 @@ body {
     justify-content: center;
     width: 100%;
 
-    padding: clamp(20px, 22vh, 280px) 0;
+    padding: clamp(40px, 10vh, 280px) 0;
 }
 
 .description {
     display: grid;
     box-sizing: border-box;
-    width: min(700px, calc(100% - 40px));
-    padding-inline: clamp(0px, 4vw, 64px);
+    width: min(700px, 40%);
     
     text-align: center;
     color: white;
@@ -150,12 +147,12 @@ body {
         width: max-content;
         justify-self: center;
 
-        padding: 16px;
-        padding-bottom: 14px;
+        margin-top: 40px;
+        padding: 14px 16px;
 
         letter-spacing: 1.5px;
         font-weight: bold;
-        font-size: 7pt;
+        font-size: 8pt;
 
         color: white;
         text-decoration: none;
@@ -335,4 +332,39 @@ footer {
             font-size: 14pt;
         }
     }
+}
+
+@media (max-width: 770px) {
+    .description-container {
+        box-sizing: border-box;
+        align-items: center;
+
+        min-height: max-content;
+        padding: min(60px, 10vh) 0;
+    }
+
+    .description {
+        width: min(600px, 90%);
+
+        .description-header {
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: 22pt;
+            margin-bottom: 32px;
+        }
+
+        p {
+            margin: 6px 0;
+
+            font-size: 12pt;
+            line-height: 1.35;
+        }
+
+        a {
+            margin-top: 12px;
+        }
+    }
+
 }
