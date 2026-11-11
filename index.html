@@ -6,42 +6,51 @@
     <body>
         
         <header class="header">
-            <div class="header-nav">
 
-                <!-- Header Logo -->
-                <a href="">
-                    <img class="header-logo" src="assets/LaPazzaGioiaBruxelles.png" alt="LaPazzaGioia">
-                </a>
+            <!-- Header Logo -->
+            <a href="">
+                <img class="header-logo" src="assets/LaPazzaGioiaBruxelles.png" alt="LaPazzaGioia">
+            </a>
+
+            <!-- Mobile menu toggle -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label class="burger" for="menu-toggle">
+                <span></span><span></span>
+            </label>
+
+            <div class="header-menu">
 
                 <!-- Header nav menu -->
-                <div class="nav-menu">
+                <nav class="nav-menu">
                     <a href="">Menu</a>
                     <a href="">Gallery</a>
                     <a href="">Takeaway</a>
                     <a href="">Catering</a>
                     <a href="">About</a>
                     <a href="">Contact</a>
+                </nav>
+
+
+                <div class="header-actions">
+                    <!-- Insta graphic -->
+                    <a href="https://www.instagram.com/lapazzagioia_bruxelles/">
+                        <svg viewBox="-100 -100 200 200" class="social-icon">
+
+                            <circle cx="52" cy="-52" r="11" fill="white" />
+                            <circle r="42" fill="transparent" stroke="white" stroke-width="14" />
+                            <rect x="-92" y="-92" rx="54" ry="54" width="184" height="184" fill="transparent" stroke="white" stroke-width="16" />
+
+                        </svg>
+                    </a>
+
+
+                    <!-- Book a table -->
+                    <a id="booking" href="https://book.restomanager.net/reservations/690f0686c565a6cf3202df34?language=en">BOOK A TABLE</a>
                 </div>
-
             </div>
 
-            <div class="header-actions">
-                <!-- Insta graphic -->
-                <a href="https://www.instagram.com/lapazzagioia_bruxelles/">
-                    <svg viewBox="-100 -100 200 200" class="social-icon">
-
-                        <circle cx="52" cy="-52" r="11" fill="white" />
-                        <circle r="42" fill="transparent" stroke="white" stroke-width="14" />
-                        <rect x="-92" y="-92" rx="54" ry="54" width="184" height="184" fill="transparent" stroke="white" stroke-width="16" />
-
-                    </svg>
-                </a>
-
-                <!-- Book a table -->
-                <a id="booking" href="https://book.restomanager.net/reservations/690f0686c565a6cf3202df34?language=en">BOOK A TABLE</a>
-            </div>
-            
         </header>
+
 
         <section class="background-image11"></section>
 
@@ -68,8 +77,8 @@
                 <a href="https://book.restomanager.net/reservations/690f0686c565a6cf3202df34?language=en">BOOK A TABLE</a>
             </div>
 
-
         </section>
+
 
         <section class="background-image14"></section>
 
@@ -80,5 +89,7 @@
             </div>
 
         </section>
+
+        
     </body>
 </html>
