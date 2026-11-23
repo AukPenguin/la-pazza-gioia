@@ -10,9 +10,16 @@
     font-weight: 400;
 }
 
-:root {
+@font-face {
+    font-family: 'Utile-display';
+    src: url(assets/UtileDisplay-Light.otf) format("opentype");
+    font-weight: 300;
+}
 
+:root {
     --page-padding: 4vw;
+
+    --menu-text: #2b2826;
 }
 
 body {
@@ -184,17 +191,87 @@ body {
 .menu-container {
     display: flex;
     justify-content: center;
-    height: 60vh;
+    box-sizing: border-box;
 
-    padding: 50px 0 0;
+    padding: 10vh 0 18vh;
 
     background-color: #d1c9bd;
+    color: #45403d;
+}
 
-    h1 {
-        font-size: 32pt;
-        font-weight: 200;
-        font-family: Utile-display;
+.menu-dropdown {
+    width: 53vw;
+}
+
+.menu-dropdown h1 {
+    text-align: center;
+    
+    margin: 0 0 clamp(20px, 4.6vw, 80px);
+
+    font-family: Utile-display;
+    font-size: clamp(24pt, 2.6vw, 38pt);
+    font-weight: 300;
+
+    color: var(--menu-text);
+}
+
+.menu-accordion {
+    border-top: 1px solid var(--menu-text);
+}
+
+.menu-accordion details {
+    border-bottom: 1px solid var(--menu-text);
+}
+
+.menu-accordion summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 30px 0;
+
+    font-family: Utile-display;
+    font-size: clamp(16pt, 2.2vw, 20pt);
+    font-weight: 300;
+    line-height: 1.4;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.menu-icon-vl {
+    transition: rotate 0.3s ease-in-out;
+    rotate: 0deg;
+}
+.menu-accordion details[open] {
+    .menu-icon-vl {
+        rotate: -90deg;
     }
+}
+
+.menu-items {
+    margin: 16px 0 16px clamp(60px, 8vw, 280px);
+    padding-bottom: 15px;
+
+    font-size: 10pt;
+    line-height: 1.4;
+}
+
+.menu-note, .menu-dish {
+    margin-bottom: 44px;
+}
+
+.menu-items p {
+    margin: 0 0 16px;
+}
+
+.menu-dish ul {
+    margin: 0;
+    padding-left: 32px;
+}
+
+.menu-dish li + li {
+    margin-top: 1vh;
 }
 
 .background-image15 {
@@ -327,8 +404,10 @@ footer {
 
         #booking {
             padding: 18px 32px;
+
             color: black;
             border-color: black;
+
             font-size: 14pt;
         }
     }
@@ -365,6 +444,24 @@ footer {
         a {
             margin-top: 12px;
         }
+    }
+
+    .menu-container {
+        padding: 94px 0 60px;
+    }
+
+    .menu-dropdown {
+        width: 100%;
+        margin-left: 6vw;
+        margin-right: 6vw;
+    }
+
+    .menu-dropdown h1 {
+        margin-bottom: 28px;
+    }
+
+    .menu-items {
+        margin-left: 14vw;
     }
 
 }
