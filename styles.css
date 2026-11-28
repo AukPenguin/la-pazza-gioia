@@ -37,6 +37,7 @@ body {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
+    justify-content: space-between;
 
     position: fixed;
     top: 0;
@@ -44,10 +45,7 @@ body {
     right: 0;
     z-index: 50;
 
-    padding-top: 3vw;
-    padding-bottom: 3vw;
-    padding-left: var(--page-padding);
-    padding-right: var(--page-padding);
+    padding: calc(var(--page-padding) + 2vw);
 
     .social-icon {
         width: 16px;
@@ -56,42 +54,124 @@ body {
 }
 
 .header-logo {
+    position: relative;
+    z-index: 56;
     width: auto;
     max-width: 100%;
-    max-height: 82px;
+    max-height: 68px;
 }
 
 .header-menu {
-    display: flex;
+    display: none;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    position: fixed;
+    
+    flex-direction: column;
     align-items: center;
     flex: 1;
+
+    inset: calc(68px + 12vw) 0 0;
+    z-index: 55;
+    overflow: auto;
+
+    gap: 42px;
+    padding-top: min(64px, 4vh);
+    padding-bottom: min(64px, 4vh);
+    background-color: var(--warm-beige);
 }
 
 .nav-menu {
     display: flex;
-    gap: 22px;
+    flex-direction: column;
+    align-items: center;
+    gap: min(42px, 4vh);
 
-    margin-left: auto;
-    padding-left: 2vw;
+    margin: 0;
+    padding: 0;
 
     a {
-        color: white;
+        color: black;
         text-decoration: none;
 
-        font-size: 11pt;
+        font-size: min(28pt, 4vh);
         font-weight: 200;
     }
 }
 
-.burger, .menu-toggle {
-    display: none;
+.menu-toggle {
+    display: block;
+    position: absolute;
+    right: var(--page-padding);
+
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    z-index: 61;
+
+    opacity: 0;
+    cursor: pointer;
+}
+
+.burger {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 60;
+
+    gap: 12px;
+    padding: 8px;
+
+    cursor: pointer;
+
+    span {
+        width: 34px;
+        height: 1px;
+
+        background-color: white;
+        transition: transform 0.2s, opacity 0.2s;
+    }
+}
+
+.header:has(.menu-toggle:checked) {
+    background-color: var(--warm-beige);
+}
+
+body:has(.menu-toggle:checked) {
+    overflow: hidden;
+}
+
+.menu-toggle:checked ~ .burger span {
+    background-color: black;
+}
+
+.menu-toggle:checked ~ .burger span:nth-child(1) {
+    transform: translateY(8px) rotate(135deg);
+}
+
+.menu-toggle:checked ~ .burger span:nth-child(2) {
+    transform: translateY(-5px) rotate(-135deg);
+}
+
+.menu-toggle:checked ~ .header-menu {
+    display: flex;
 }
 
 .header-actions {
     display: flex;
+    flex-direction: column;
     flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-end;
+    gap: min(98px, 6vh);
+
+    margin-top: auto;
+
+    .social-icon {
+        width: 24px;
+        height: 24px;
+        filter: brightness(0);
+    }
 
     svg {
         margin: 0 36px;
@@ -112,16 +192,19 @@ body {
     }
 
     .booking-button--header {
-        padding: 16px 18px 14px;
+        padding: 18px 32px;
 
-        font-size: 7pt;
+        font-size: 14pt;
         letter-spacing: 1.5px;
+        text-transform: uppercase;
         font-weight: 700;
 
-        color: white;
+        color: black;
+        border-color: black;
 
         &:hover {
             color: black;
+            background-color: var(--soft-white);
         }
     }
 }
@@ -139,22 +222,25 @@ body {
 .description-container {
     display: flex;
     justify-content: center;
+    box-sizing: border-box;
+    align-items: center;
     width: 100%;
 
-    padding: clamp(40px, 22vh, 360px) 0 clamp(40px, 14vh, 280px);
+    min-height: max-content;
+    padding: min(60px, 10vw) 0 min(80px, 10vw);
 }
 
 .description {
     display: grid;
     box-sizing: border-box;
-    width: min(700px, 38vw);
+    width: min(600px, 88%);
     
     text-align: center;
     color: white;
     
     h1 {
         font-family: 'Utile-display';
-        font-size: clamp(18pt, 2vw, 28pt);
+        font-size: 18pt;
         font-weight: 200;
         line-height: 1.34;
 
@@ -169,7 +255,8 @@ body {
         width: max-content;
         justify-self: center;
 
-        margin-top: 60px;
+        order: -1;
+        margin: 0 0 72px;
         padding: 14px 16px;
 
         letter-spacing: 1.25px;
@@ -190,12 +277,12 @@ body {
 .description .description-header {
     margin-bottom: 16px;
 
-    font-size: 11pt;
+    font-size: 10.5pt;
     line-height: 1.2;
 }
 
 .description-text {
-    font-size: clamp(6pt, 2vw, 14pt);
+    font-size: 12pt;
     font-weight: 400;
     line-height: 1.5;
     letter-spacing: -0.4px;
@@ -220,20 +307,22 @@ body {
     justify-content: center;
     box-sizing: border-box;
 
-    padding: 10vh 0 18vh;
+    padding: 94px 0 60px;
 
     background-color: var(--warm-beige);
     color: #45403d;
 }
 
 .menu-dropdown {
-    width: 53vw;
+    width: 100%;
+    margin-left: calc(var(--page-padding) + 2vw);
+    margin-right: calc(var(--page-padding) + 2vw);
 }
 
 .menu-dropdown h1 {
     text-align: center;
     
-    margin: 0 0 clamp(20px, 4.6vw, 80px);
+    margin: 0 0 28px;
 
     font-family: Utile-display;
     font-size: clamp(22pt, 2.6vw, 38pt);
@@ -295,7 +384,7 @@ body {
 }
 
 .menu-items {
-    margin: 16px 0 16px clamp(60px, 8vw, 280px);
+    margin: 16px 0 16px 14vw;
     padding-bottom: 15px;
 
     font-size: 10pt;
@@ -333,23 +422,24 @@ footer {
     display: grid;
     align-items: start;
 
-    grid-template-columns: 5fr 3fr 2fr;
+    grid-template-columns: 62fr 38fr;
     grid-template-areas:
-        "contact hours follow"
-        "contact hours booking";
+        "contact hours"
+        "booking booking"
+        "follow follow";
 
     box-sizing: border-box;
-    padding: 3.5vw var(--page-padding) 5vw;
+    padding: 65px calc(var(--page-padding) + 2vw) 70px;
 
     color: var(--soft-white);
-    font-size: 10.5pt;
+    font-size: 12.8pt;
     line-height: 1.8;
 
     h2 {
         margin: 0 0 3.4vh;
 
         font-family: 'Utile-display';
-        font-size: clamp(14pt, 10vw, 20pt);
+        font-size: 16pt;
         font-weight: 300;
         line-height: 1.2;
     }
@@ -391,224 +481,161 @@ footer {
     grid-area: booking;
     justify-self: start;
 
-    margin-top: max(23px, 4vw);
+    margin-top: 0;
+    margin-bottom: 52px;
     padding: 12.8px 16px;
 
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-weight: 600;
-    font-size: 12.8px;
+    font-size: 10pt;
 
     color: var(--soft-white);
     border: 2px solid currentColor;
 
     &:hover {
-        background-color: var(--soft-white);
         color: var(--dark-brown);
+        background-color: var(--soft-white);
     }
 }
 
 
 
-@media (max-width: 900px) {
+@media (width > 900px) {
     .header {
-        justify-content: space-between;
-        padding: calc(var(--page-padding) + 2vw);
+        justify-content: normal;
+        padding: 3vw var(--page-padding);
     }
 
     .header:has(.menu-toggle:checked) {
-        background-color: var(--warm-beige);
-    }
-
-    .header-logo {
-        max-height: 68px;
-    }
-
-    .menu-toggle {
-        display: block;
-        position: absolute;
-        right: var(--page-padding);
-
-        width: 40px;
-        height: 40px;
-        margin: 0;
-        z-index: 61;
-
-        opacity: 0;
-        cursor: pointer;
-    }
-
-    .burger {
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        z-index: 60;
-
-        gap: 12px;
-        padding: 8px;
-
-        cursor: pointer;
-
-        span {
-            width: 34px;
-            height: 1px;
-            
-            background-color: white;
-            transition: transform 0.2s, opacity 0.2s;
-        }
+        background-color: transparent;
     }
 
     body:has(.menu-toggle:checked) {
-        overflow: hidden;
+        overflow: visible;
     }
 
     .header-logo {
-        position: relative;
-        z-index: 56;
+        position: static;
+        z-index: auto;
+        max-height: 82px;
     }
 
-    .menu-toggle:checked ~ .burger span {
-        background-color: black;
-    }
-
-    .menu-toggle:checked ~ .burger span:nth-child(1) {
-        transform: translateY(8px) rotate(135deg);
-    }
-
-    .menu-toggle:checked ~ .burger span:nth-child(2) {
-        transform: translateY(-5px) rotate(-135deg);
+    .burger, .menu-toggle {
+        display: none;
     }
 
     .header-menu {
-        display: none;
-        position: fixed;
-        flex-direction: column;
-        justify-content: center;
-        box-sizing: border-box;
-
-        inset: calc(68px + 12vw) 0 0;
-        z-index: 55;
-        overflow: auto;
-
-        gap: 42px;
-        padding-top: min(64px, 4vh);
-        padding-bottom: min(64px, 4vh);
-        background-color: var(--warm-beige);
-        justify-content: flex-start;
-    }
-
-    .menu-toggle:checked ~ .header-menu {
         display: flex;
+        position: static;
+        flex-direction: row;
+        justify-content: normal;
+        box-sizing: content-box;
+        inset: auto;
+        z-index: auto;
+        overflow: visible;
+        gap: normal;
+        padding: 0;
+        background-color: transparent;
     }
 
     .nav-menu {
-        flex-direction: column;
-        align-items: center;
-        gap: min(42px, 4vh);
-
-        margin: 0;
-        padding: 0;
+        flex-direction: row;
+        align-items: normal;
+        gap: 22px;
+        margin-left: auto;
+        padding-left: 2vw;
 
         a {
-            color: black;
-            font-size: min(28pt, 4vh);
+            color: white;
+            font-size: 11pt;
         }
     }
 
     .header-actions {
-        flex-direction: column;
-        gap: min(98px, 6vh);
-
-        margin-top: auto;
+        flex-direction: row;
+        gap: normal;
+        margin-top: 0;
 
         .social-icon {
-            width: 24px;
-            height: 24px;
-            filter: brightness(0);
+            width: 16px;
+            height: 16px;
+            filter: none;
         }
 
         .booking-button--header {
-            padding: 18px 32px;
-
-            color: black;
-            border-color: black;
-
-            font-size: 14pt;
+            padding: 16px 18px 14px;
+            font-size: 7pt;
+            color: white;
+            border-color: currentColor;
         }
     }
 }
 
-@media (max-width: 770px) {
+@media (width > 770px) {
     .description-container {
-        box-sizing: border-box;
-        align-items: center;
-
-        min-height: max-content;
-        padding: min(60px, 10vw) 0 min(80px, 10vw);
+        box-sizing: content-box;
+        align-items: normal;
+        min-height: auto;
+        padding: clamp(40px, 22vh, 360px) 0 clamp(40px, 14vh, 280px);
     }
 
     .description {
-        width: min(600px, 88%);
+        width: min(700px, 38vw);
+    }
 
+    .description h1 {
+        font-size: clamp(18pt, 2vw, 28pt);
+    }
 
-        h1 {
-            font-size: 18pt;
-            margin-bottom: 32px;
-        }
+    .description .description-header {
+        font-size: 11pt;
+    }
 
-        .description-header {
-            margin-bottom: 16px;
-            font-size: 10.5pt;
-        }
+    .description-text {
+        font-size: clamp(6pt, 2vw, 14pt);
+    }
 
-        .description-text {
-            font-size: 12pt;
-            font-size: 200;
-        }
-
-        a {
-            order: -1;
-            margin: 0 0 72px;
-        }
+    .description a {
+        order: 0;
+        margin: 60px 0 0;
     }
 
     .menu-container {
-        padding: 94px 0 60px;
+        padding: 10vh 0 18vh;
     }
 
     .menu-dropdown {
-        width: 100%;
-        margin-left: calc(var(--page-padding) + 2vw);
-        margin-right: calc(var(--page-padding) + 2vw);
+        width: 53vw;
+        margin-left: 0;
+        margin-right: 0;
     }
 
     .menu-dropdown h1 {
-        margin-bottom: 28px;
+        margin-bottom: clamp(20px, 4.6vw, 80px);
     }
 
     .menu-items {
-        margin-left: 14vw;
+        margin-left: clamp(60px, 8vw, 280px);
     }
 
     footer {
-        grid-template-columns: 62fr 38fr;
+        grid-template-columns: 5fr 3fr 2fr;
         grid-template-areas:
-            "contact hours"
-            "booking booking"
-            "follow follow";
+            "contact hours follow"
+            "contact hours booking";
 
-        padding: 65px calc(var(--page-padding) + 2vw) 70px;
-        font-size: 12.8pt;
-
+        padding: 3.5vw var(--page-padding) 5vw;
+        font-size: 10.5pt;
 
         h2 {
-            font-size: 16pt;
+            font-size: clamp(14pt, 10vw, 20pt);
         }
     }
 
     .booking-button--footer {
-        margin-top: 0;
-        margin-bottom: 52px;
-        font-size: 10pt;
+        margin-top: max(23px, 4vw);
+        margin-bottom: 0;
+        font-size: 12.8px;
     }
 }
