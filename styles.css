@@ -232,9 +232,11 @@ body {
 .menu-accordion details {
     border-bottom: 1px solid var(--menu-text);
 
-        /**     Calcule la taille du "block-size: auto;" pour pouboir animer le block  
-                !!! Ne fonctionne pas encore dans tout les navigateurs    **/
     interpolate-size: allow-keywords;
+            /**     Inconnu au bataillon, il permet de calculer la taille interne d'un élément, même si celui-ci utilise auto.
+                    Il permet de connaître la taille interne de l'élément pour pouvoir l'animer !
+                    ⚠️ Mention légale : Ce code est à utiliser avec sagesse. Peut provoquer des bugs d'affichage, 
+                    des sauts de mise en page ou des sueurs froides sur Safari et Firefox.   **/
 }
 
 .menu-accordion details::details-content {
