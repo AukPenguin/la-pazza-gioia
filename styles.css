@@ -1,18 +1,18 @@
 @font-face {
     font-family: 'Fira-sans';
-    src: url(assets/FiraSans-Regular.ttf) format("truetype");
+    src: url(assets/fonts/FiraSans-Regular.ttf) format("truetype");
     font-weight: 400;
 }
 
 @font-face {
     font-family: 'Utile-display';
-    src: url(assets/UtileDisplay-Regular.otf) format("opentype");
+    src: url(assets/fonts/UtileDisplay-Regular.otf) format("opentype");
     font-weight: 400;
 }
 
 @font-face {
     font-family: 'Utile-display';
-    src: url(assets/UtileDisplay-Light.otf) format("opentype");
+    src: url(assets/fonts/UtileDisplay-Light.otf) format("opentype");
     font-weight: 300;
 }
 
@@ -126,7 +126,7 @@ body {
     width: 100%;
     height: 66vh;
 
-    background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/LaPazzaGioia_11.png");
+    background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/image/LaPazzaGioia_11.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -205,7 +205,7 @@ body {
     width: 100%;
     height: min(calc(42vw * 2), 700px);
 
-    background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/LaPazzaGioia_14.png");
+    background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/image/LaPazzaGioia_14.png");
     background-size: cover;
     background-position: center 68%;
     background-repeat: no-repeat;
@@ -319,7 +319,7 @@ body {
     width: 100%;
     height: min(calc(42vw * 2), 700px);
 
-    background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/LaPazzaGioia_15.png");
+    background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/image/LaPazzaGioia_15.png");
     background-size: cover;
     background-position: center 12%;
     background-repeat: no-repeat;
