@@ -233,10 +233,10 @@ body {
     border-bottom: 1px solid var(--menu-text);
 
     interpolate-size: allow-keywords;
-            /**     Inconnu au bataillon, il permet de calculer la taille interne d'un élément, même si celui-ci utilise auto.
-                    Il permet de connaître la taille interne de l'élément pour pouvoir l'animer !
-                    ⚠️ Mention légale : Ce code est à utiliser avec sagesse. Peut provoquer des bugs d'affichage, 
-                    des sauts de mise en page ou des sueurs froides sur Safari et Firefox.   **/
+        /**  Inconnu au bataillon, cette propriété permet de calculer la taille interne d'un élément, même si celui-ci utilise auto!
+            ⚠️ Mention légale: Cette propriété ne provoque aucun bug, aucun saut de mise en page, ni aucune sueur froide...
+            Elle ne fait que... bah rien du tout en fait... (surtout sur Safari et Firefox).
+            Le menu s'ouvre d'un coup, comme une porte de saloon! Mais si l'animation fonctionne, félicitations, tu es sur Chrome. 🎉  **/
 }
 
 .menu-accordion details::details-content {
@@ -382,8 +382,10 @@ footer {
     font-size: 12.8px;
 
     color: #f5f3ed;
+    border: 2px solid currentColor;
 
     &:hover {
+        background-color: #f5f3ed;
         color: #2b2826;
     }
 }
@@ -470,6 +472,7 @@ footer {
 
         gap: 42px;
         padding-top: min(64px, 4vh);
+        padding-bottom: min(64px, 4vh);
         background-color: #d1c9bd;
         justify-content: flex-start;
     }
@@ -495,6 +498,8 @@ footer {
     .header-actions {
         flex-direction: column;
         gap: min(98px, 6vh);
+
+        margin-top: auto;
 
         .social-icon {
             width: 24px;
