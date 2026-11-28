@@ -19,12 +19,16 @@
 :root {
     --page-padding: 4vw;
 
-    --menu-text: #2b2826;
+    --dark-brown: #2b2826;
+    --warm-beige: #d1c9bd;
+    --soft-white: #f5f3ed;
+    --translucent-overlay: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14));
+    --fluide-engine: min(calc(42vw * 2), 700px);
 }
 
 body {
     margin: 0;
-    background-color: #2b2826;
+    background-color: var(--dark-brown);
 
     font-family: Fira-sans, Helvetica, Arial, sans-serif;
 }
@@ -126,7 +130,7 @@ body {
     width: 100%;
     height: 66vh;
 
-    background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/image/LaPazzaGioia_11.png");
+    background-image: var(--translucent-overlay), url("./assets/image/LaPazzaGioia_11.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -203,9 +207,9 @@ body {
 
 .background-image14 {
     width: 100%;
-    height: min(calc(42vw * 2), 700px);
+    height: var(--fluide-engine);
 
-    background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/image/LaPazzaGioia_14.png");
+    background-image: var(--translucent-overlay), url("./assets/image/LaPazzaGioia_14.png");
     background-size: cover;
     background-position: center 68%;
     background-repeat: no-repeat;
@@ -218,7 +222,7 @@ body {
 
     padding: 10vh 0 18vh;
 
-    background-color: #d1c9bd;
+    background-color: var(--warm-beige);
     color: #45403d;
 }
 
@@ -236,15 +240,15 @@ body {
     font-weight: 400;
     line-height: 1.2;
 
-    color: var(--menu-text);
+    color: var(--dark-brown);
 }
 
 .menu-accordion {
-    border-top: 1px solid var(--menu-text);
+    border-top: 1px solid var(--dark-brown);
 }
 
 .menu-accordion details {
-    border-bottom: 1px solid var(--menu-text);
+    border-bottom: 1px solid var(--dark-brown);
 
     interpolate-size: allow-keywords;
         /**  Inconnu au bataillon, cette propriété permet de calculer la taille interne d'un élément, même si celui-ci utilise auto!
@@ -317,9 +321,9 @@ body {
 
 .background-image15 {
     width: 100%;
-    height: min(calc(42vw * 2), 700px);
+    height: var(--fluide-engine);
 
-    background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/image/LaPazzaGioia_15.png");
+    background-image: var(--translucent-overlay), url("./assets/image/LaPazzaGioia_15.png");
     background-size: cover;
     background-position: center 12%;
     background-repeat: no-repeat;
@@ -337,7 +341,7 @@ footer {
     box-sizing: border-box;
     padding: 3.5vw var(--page-padding) 5vw;
 
-    color: #f5f3ed;
+    color: var(--soft-white);
     font-size: 10.5pt;
     line-height: 1.8;
 
@@ -395,12 +399,12 @@ footer {
     font-weight: 600;
     font-size: 12.8px;
 
-    color: #f5f3ed;
+    color: var(--soft-white);
     border: 2px solid currentColor;
 
     &:hover {
-        background-color: #f5f3ed;
-        color: #2b2826;
+        background-color: var(--soft-white);
+        color: var(--dark-brown);
     }
 }
 
@@ -409,11 +413,11 @@ footer {
 @media (max-width: 900px) {
     .header {
         justify-content: space-between;
-        padding: 6vw;
+        padding: calc(var(--page-padding) + 2vw);
     }
 
     .header:has(.menu-toggle:checked) {
-        background-color: #d1c9bd;
+        background-color: var(--warm-beige);
     }
 
     .header-logo {
@@ -489,7 +493,7 @@ footer {
         gap: 42px;
         padding-top: min(64px, 4vh);
         padding-bottom: min(64px, 4vh);
-        background-color: #d1c9bd;
+        background-color: var(--warm-beige);
         justify-content: flex-start;
     }
 
@@ -574,8 +578,8 @@ footer {
 
     .menu-dropdown {
         width: 100%;
-        margin-left: 6vw;
-        margin-right: 6vw;
+        margin-left: calc(var(--page-padding) + 2vw);
+        margin-right: calc(var(--page-padding) + 2vw);
     }
 
     .menu-dropdown h1 {
@@ -593,7 +597,7 @@ footer {
             "booking booking"
             "follow follow";
 
-        padding: 65px 6vw 70px;
+        padding: 65px calc(var(--page-padding) + 2vw) 70px;
         font-size: 12.8pt;
 
 
