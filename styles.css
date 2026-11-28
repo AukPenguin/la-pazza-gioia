@@ -65,7 +65,7 @@ body {
 
 .nav-menu {
     display: flex;
-    gap: 16px;
+    gap: 22px;
 
     margin-left: auto;
     padding-left: 2vw;
@@ -74,7 +74,7 @@ body {
         color: white;
         text-decoration: none;
 
-        font-size: 12pt;
+        font-size: 11pt;
         font-weight: 200;
     }
 }
@@ -90,7 +90,7 @@ body {
     justify-content: flex-end;
 
     svg {
-        margin: 0 30px;
+        margin: 0 36px;
     }
 
     .booking-button {
@@ -110,7 +110,7 @@ body {
     .booking-button--header {
         padding: 16px 18px 14px;
 
-        font-size: 8.5pt;
+        font-size: 7pt;
         letter-spacing: 1.5px;
         font-weight: 700;
 
@@ -124,7 +124,7 @@ body {
 
 .background-image11 {
     width: 100%;
-    height: 65vh;
+    height: 66vh;
 
     background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/LaPazzaGioia_11.png");
     background-size: cover;
@@ -137,37 +137,38 @@ body {
     justify-content: center;
     width: 100%;
 
-    padding: clamp(40px, 10vh, 280px) 0;
+    padding: clamp(40px, 22vh, 360px) 0 clamp(40px, 14vh, 280px);
 }
 
 .description {
     display: grid;
     box-sizing: border-box;
-    width: min(700px, 40%);
+    width: min(700px, 38vw);
     
     text-align: center;
     color: white;
     
     h1 {
         font-family: 'Utile-display';
-        font-size: 28pt;
+        font-size: clamp(18pt, 2vw, 28pt);
         font-weight: 200;
+        line-height: 1.34;
 
-        margin-top: 0;
+        margin: 0 0 32px;
     }
 
-    p:first-child {
-        font-size: 10pt;
+    p {
+        margin: 0;
     }
 
     a {
         width: max-content;
         justify-self: center;
 
-        margin-top: 40px;
+        margin-top: 60px;
         padding: 14px 16px;
 
-        letter-spacing: 1.5px;
+        letter-spacing: 1.25px;
         font-weight: bold;
         font-size: 8pt;
 
@@ -182,19 +183,31 @@ body {
     }
 }
 
+.description .description-header {
+    margin-bottom: 16px;
+
+    font-size: 11pt;
+    line-height: 1.2;
+}
+
 .description-text {
-    font-size: 15pt;
+    font-size: clamp(6pt, 2vw, 14pt);
     font-weight: 400;
-    line-height: 26px;
+    line-height: 1.5;
+    letter-spacing: -0.4px;
+}
+
+.description-text + .description-text {
+    margin-top: 16px;
 }
 
 .background-image14 {
     width: 100%;
-    height: 65vh;
+    height: min(calc(42vw * 2), 700px);
 
     background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/LaPazzaGioia_14.png");
     background-size: cover;
-    background-position: center;
+    background-position: center 68%;
     background-repeat: no-repeat;
 }
 
@@ -219,8 +232,9 @@ body {
     margin: 0 0 clamp(20px, 4.6vw, 80px);
 
     font-family: Utile-display;
-    font-size: clamp(24pt, 2.6vw, 38pt);
-    font-weight: 300;
+    font-size: clamp(22pt, 2.6vw, 38pt);
+    font-weight: 400;
+    line-height: 1.2;
 
     color: var(--menu-text);
 }
@@ -303,7 +317,7 @@ body {
 
 .background-image15 {
     width: 100%;
-    height: 76vh;
+    height: min(calc(42vw * 2), 700px);
 
     background-image: linear-gradient( rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)), url("./assets/LaPazzaGioia_15.png");
     background-size: cover;
@@ -324,8 +338,8 @@ footer {
     padding: 3.5vw var(--page-padding) 5vw;
 
     color: #f5f3ed;
-    font-size: 12.5pt;
-    line-height: 1.3;
+    font-size: 10.5pt;
+    line-height: 1.8;
 
     h2 {
         margin: 0 0 3.4vh;
@@ -389,6 +403,8 @@ footer {
         color: #2b2826;
     }
 }
+
+
 
 @media (max-width: 900px) {
     .header {
@@ -524,30 +540,31 @@ footer {
         align-items: center;
 
         min-height: max-content;
-        padding: min(60px, 10vh) 0;
+        padding: min(60px, 10vw) 0 min(80px, 10vw);
     }
 
     .description {
-        width: min(600px, 90%);
+        width: min(600px, 88%);
 
-        .description-header {
-            margin-bottom: 14px;
-        }
 
         h1 {
-            font-size: 22pt;
+            font-size: 18pt;
             margin-bottom: 32px;
         }
 
-        p {
-            margin: 6px 0;
+        .description-header {
+            margin-bottom: 16px;
+            font-size: 10.5pt;
+        }
 
+        .description-text {
             font-size: 12pt;
-            line-height: 1.35;
+            font-size: 200;
         }
 
         a {
-            margin-top: 12px;
+            order: -1;
+            margin: 0 0 72px;
         }
     }
 
@@ -569,9 +586,6 @@ footer {
         margin-left: 14vw;
     }
 
-}
-
-@media (max-width: 770px) {
     footer {
         grid-template-columns: 62fr 38fr;
         grid-template-areas:
@@ -580,7 +594,7 @@ footer {
             "follow follow";
 
         padding: 65px 6vw 70px;
-        font-size: 11pt;
+        font-size: 12.8pt;
 
 
         h2 {
