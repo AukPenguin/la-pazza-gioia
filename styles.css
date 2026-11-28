@@ -221,6 +221,21 @@ body {
 
 .menu-accordion details {
     border-bottom: 1px solid var(--menu-text);
+
+        /**     Calcule la taille du "block-size: auto;" pour pouboir animer le block  
+                !!! Ne fonctionne pas encore dans tout les navigateurs    **/
+    interpolate-size: allow-keywords;
+}
+
+.menu-accordion details::details-content {
+    block-size: 0;
+    overflow: hidden;
+
+    transition: block-size 0.4s ease, content-visibility 0.4s ease allow-discrete;
+}
+
+.menu-accordion details[open]::details-content {
+    block-size: auto;
 }
 
 .menu-accordion summary {
