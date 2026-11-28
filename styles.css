@@ -76,8 +76,8 @@ body {
     overflow: auto;
 
     gap: 42px;
-    padding-top: min(64px, 4vh);
-    padding-bottom: min(64px, 4vh);
+    padding-top: min(120px, 24vw);
+    padding-bottom: min(64px, 6vw);
     background-color: var(--warm-beige);
 }
 
@@ -85,7 +85,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: min(42px, 4vh);
+    gap: min(42px, 5vw);
 
     margin: 0;
     padding: 0;
@@ -94,7 +94,7 @@ body {
         color: black;
         text-decoration: none;
 
-        font-size: min(28pt, 4vh);
+        font-size: min(28pt, 8vw);
         font-weight: 200;
     }
 }
@@ -163,13 +163,14 @@ body:has(.menu-toggle:checked) {
     flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-end;
-    gap: min(98px, 6vh);
+
+    gap: min(80px, 12vw);
 
     margin-top: auto;
 
     .social-icon {
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
         filter: brightness(0);
     }
 
@@ -184,17 +185,12 @@ body:has(.menu-toggle:checked) {
         text-decoration: none;
 
         border: 2px solid currentColor;
-
-        &:hover {
-            background-color: currentColor;
-            color: inherit;
-        }
     }
 
     .booking-button--header {
-        padding: 18px 32px;
+        padding: 14px 32px;
 
-        font-size: 14pt;
+        font-size: 12pt;
         letter-spacing: 1.5px;
         text-transform: uppercase;
         font-weight: 700;
@@ -203,8 +199,8 @@ body:has(.menu-toggle:checked) {
         border-color: black;
 
         &:hover {
-            color: black;
-            background-color: var(--soft-white);
+            color: var(--warm-beige);
+            background-color: black;
         }
     }
 }
@@ -501,7 +497,7 @@ footer {
 
 
 
-@media (width > 900px) {
+@media (min-width: 900px) {
     .header {
         justify-content: normal;
         padding: 3vw var(--page-padding);
@@ -568,16 +564,22 @@ footer {
             font-size: 7pt;
             color: white;
             border-color: currentColor;
+
+            &:hover {
+                color: var(--dark-brown);
+                background-color: var(--soft-white);
+                border-color: var(--soft-white);
+            }
         }
     }
 }
 
-@media (width > 770px) {
+@media (min-width: 770px) {
     .description-container {
         box-sizing: content-box;
         align-items: normal;
         min-height: auto;
-        padding: clamp(40px, 22vh, 360px) 0 clamp(40px, 14vh, 280px);
+        padding: clamp(40px, 13vw, 360px) 0 clamp(40px, 9vw, 280px);
     }
 
     .description {
@@ -602,7 +604,7 @@ footer {
     }
 
     .menu-container {
-        padding: 10vh 0 18vh;
+        padding: 8vw 0 18vw;
     }
 
     .menu-dropdown {
