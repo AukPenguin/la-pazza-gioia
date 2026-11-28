@@ -1,12 +1,12 @@
 @font-face {
     font-family: 'Fira-sans';
-    src: url(assets/FiraSans-Regular.ttf) format(truetype);
+    src: url(assets/FiraSans-Regular.ttf) format("truetype");
     font-weight: 400;
 }
 
 @font-face {
     font-family: 'Utile-display';
-    src: url(assets/UtileDisplay-Regular.otf) format(truetype);
+    src: url(assets/UtileDisplay-Regular.otf) format("opentype");
     font-weight: 400;
 }
 
