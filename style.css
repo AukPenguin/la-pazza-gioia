@@ -5,6 +5,12 @@
 }
 
 @font-face {
+    font-family: 'Fira-sans';
+    src: url(assets/fonts/FiraSans-Light.ttf) format("truetype");
+    font-weight: 300;
+}
+
+@font-face {
     font-family: 'Utile-display';
     src: url(assets/fonts/UtileDisplay-Regular.otf) format("opentype");
     font-weight: 400;
@@ -34,10 +40,14 @@ body {
     font-family: Fira-sans, Helvetica, Arial, sans-serif;
 }
 
-h1, h2, p, li, address, .menu-accordion summary span, .booking-button {
+h1, h2, p, li, .address, .menu-accordion summary span, .booking-button {
     scale: 1 var(--text-height-scale);
 }
 
+
+    /****       Global CSS        ****/
+
+    /**     Global header section      **/
 .header {
     display: flex;
     flex-wrap: nowrap;
@@ -81,8 +91,8 @@ h1, h2, p, li, address, .menu-accordion summary span, .booking-button {
     overflow: auto;
 
     gap: 42px;
-    padding-top: min(120px, 24vw);
-    padding-bottom: min(64px, 6vw);
+    padding-top: clamp(40px, 4vw, 120px);
+    padding-bottom: min(5vw, 64px);
     background-color: var(--warm-beige);
 }
 
@@ -90,7 +100,7 @@ h1, h2, p, li, address, .menu-accordion summary span, .booking-button {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: min(42px, 5vw);
+    gap: min(5vw, 42px);
 
     margin: 0;
     padding: 0;
@@ -99,8 +109,8 @@ h1, h2, p, li, address, .menu-accordion summary span, .booking-button {
         color: black;
         text-decoration: none;
 
-        font-size: min(28pt, 8vw);
-        font-weight: 200;
+        font-size: min(8vw, 38px);
+        font-weight: 300;
     }
 }
 
@@ -162,6 +172,29 @@ body:has(.menu-toggle:checked) {
     display: flex;
 }
 
+.header-actions {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: min(8vw ,80px);
+
+    margin-top: auto;
+
+    .social-icon {
+        width: 20px;
+        height: 20px;
+        filter: brightness(0);
+    }
+
+    svg {
+        margin: 0 36px;
+    }
+}
+
+    /**     global booking button section      **/
 .booking-button {
     display: inline-block;
 
@@ -169,7 +202,7 @@ body:has(.menu-toggle:checked) {
     text-decoration: none;
     text-transform: uppercase;
 
-    font-size: 7pt;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.6px;
     line-height: normal;
@@ -186,44 +219,78 @@ body:has(.menu-toggle:checked) {
     }
 }
 
-.header-actions {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: flex-end;
 
-    gap: min(80px, 12vw);
+    /**      Global footer section      **/
+footer {
+    display: grid;
+    align-items: start;
 
-    margin-top: auto;
+    grid-template-columns: 6.4fr 3.6fr;
+    grid-template-areas:
+        "contact hours"
+        "booking booking"
+        "follow follow";
 
-    .social-icon {
-        width: 20px;
-        height: 20px;
-        filter: brightness(0);
+    box-sizing: border-box;
+    padding: 65px calc(var(--page-padding) + 2vw) 50px;
+
+    color: var(--soft-white);
+    font-size: 14px;
+    line-height: 1.4;
+
+    h2 {
+        margin: 0 0 3.4vh;
+
+        font-family: 'Utile-display';
+        font-size: 22px;
+        font-weight: 300;
+        line-height: 1.2;
     }
 
-    svg {
-        margin: 0 36px;
+    p, .takeaway-address {
+        margin: 0 0 16px;
+    }
+
+    .takeaway-address {
+        margin-bottom: 2.8vh;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    p a {
+        text-decoration: underline;
+        text-underline-offset: 2px;
     }
 }
 
-@media (width < 900px) {
-    .header-actions .booking-button--header {
-        padding: 14px 32px;
-
-        font-size: 12pt;
-        color: black;
-        border-color: black;
-
-        &:hover {
-            color: var(--warm-beige);
-            background-color: black;
-            border-color: black;
-        }
-    }
+.footer-contact {
+    grid-area: contact;
 }
 
+.footer-hours {
+    grid-area: hours;
+}
+
+.footer-follow {
+    grid-area: follow;
+}
+
+.booking-button-footer {
+    display: grid;
+    grid-area: booking;
+    justify-self: start;
+
+    margin-top: 0;
+    margin-bottom: 52px;
+}
+
+
+    /****       Main page body starts here         ****/
+
+    /**      Background image Before description    **/
 .background-image11 {
     width: 100%;
     height: 66vh;
@@ -234,6 +301,7 @@ body:has(.menu-toggle:checked) {
     background-repeat: no-repeat;
 }
 
+    /**      Description section     **/
 .description-container {
     display: flex;
     justify-content: center;
@@ -242,7 +310,7 @@ body:has(.menu-toggle:checked) {
     width: 100%;
 
     min-height: max-content;
-    padding: min(60px, 22vw) 0 min(80px, 22vw);
+    padding: min(22vw, 60px) 0 min(22vw, 80px);
 }
 
 .description {
@@ -255,8 +323,8 @@ body:has(.menu-toggle:checked) {
     
     h1 {
         font-family: 'Utile-display';
-        font-size: 18pt;
-        font-weight: 200;
+        font-size: 24px;
+        font-weight: 300;
         line-height: 1.34;
 
         margin: 0 0 32px;
@@ -266,7 +334,7 @@ body:has(.menu-toggle:checked) {
         margin: 0;
     }
 
-    .booking-button--description {
+    .booking-button-description {
         width: max-content;
         justify-self: center;
 
@@ -278,12 +346,12 @@ body:has(.menu-toggle:checked) {
 .description .description-header {
     margin-bottom: 16px;
 
-    font-size: 10.5pt;
+    font-size: 14px;
     line-height: 1.2;
 }
 
 .description-text {
-    font-size: 12pt;
+    font-size: 16px;
     font-weight: 400;
     line-height: 1.5;
     letter-spacing: -0.4px;
@@ -293,6 +361,8 @@ body:has(.menu-toggle:checked) {
     margin-top: 16px;
 }
 
+
+    /**      Background image before menu    **/
 .background-image14 {
     width: 100%;
     height: var(--fluide-engine);
@@ -303,6 +373,8 @@ body:has(.menu-toggle:checked) {
     background-repeat: no-repeat;
 }
 
+
+    /**      Menu section     **/
 .menu-container {
     display: flex;
     justify-content: center;
@@ -314,19 +386,23 @@ body:has(.menu-toggle:checked) {
     color: #45403d;
 }
 
-.menu-dropdown {
+#menu-page {
+    padding-top: clamp(100px, 22vw, 300px);
+}
+
+.menu-wrapper {
     width: 100%;
     margin-left: calc(var(--page-padding) + 2vw);
     margin-right: calc(var(--page-padding) + 2vw);
 }
 
-.menu-dropdown h1 {
+.menu-wrapper h1 {
     text-align: center;
     
     margin: 0 0 28px;
 
     font-family: Utile-display;
-    font-size: clamp(22pt, 2.6vw, 38pt);
+    font-size: clamp(30px, 2.6vw, 50px);
     font-weight: 400;
     line-height: 1.2;
 
@@ -366,7 +442,7 @@ body:has(.menu-toggle:checked) {
     padding: 30px 0;
 
     font-family: Utile-display;
-    font-size: clamp(16pt, 2.2vw, 20pt);
+    font-size: clamp(22px, 2.2vw, 28px);
     font-weight: 300;
     line-height: 1.4;
 
@@ -388,7 +464,7 @@ body:has(.menu-toggle:checked) {
     margin: 16px 0 16px 14vw;
     padding-bottom: 15px;
 
-    font-size: 10pt;
+    font-size: 13px;
     line-height: 1.4;
 }
 
@@ -409,6 +485,8 @@ body:has(.menu-toggle:checked) {
     margin-top: 1vh;
 }
 
+
+    /**      Background image under menu    **/
 .background-image15 {
     width: 100%;
     height: var(--fluide-engine);
@@ -419,81 +497,149 @@ body:has(.menu-toggle:checked) {
     background-repeat: no-repeat;
 }
 
-footer {
+
+
+    /****       Menu page body starts her (shared with menu page)       ****/
+
+    /**    Background image under menu     **/
+.background-image22 {
+    width: 100%;
+    height: var(--fluide-engine);
+
+    background-image: var(--translucent-overlay), url("./assets/image/LaPazzaGioia_22.jpg ");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+
+
+    /****        Gallery page body starts here       ****/
+.gallery-container {
     display: grid;
-    align-items: start;
-
-    grid-template-columns: 62fr 38fr;
-    grid-template-areas:
-        "contact hours"
-        "booking booking"
-        "follow follow";
-
     box-sizing: border-box;
-    padding: 65px calc(var(--page-padding) + 2vw) 70px;
+    grid-template-columns: minmax(0, 1fr);
+    
+    gap: 12px;
+    padding: 180px 6vw 60px;
 
-    color: var(--soft-white);
-    font-size: 12.8pt;
-    line-height: 1.8;
+    background-color: var(--warm-beige);
+}
+
+.gallery-container img {
+    display: block;
+    object-fit: cover;
+    
+    width: 100%;
+    aspect-ratio: 2 / 2.4;
+}
+
+
+    /****       Takeaway page body starts here       ****/
+.takeaway-page {
+    padding: 180px 6vw 68px;
+
+    background-color: var(--warm-beige);
+}
+
+.takeaway-content {
+    font-size: 15px;
+    line-height: 1.4;
+
+    h1 {
+    font-size: 24px;
+    }
 
     h2 {
-        margin: 0 0 3.4vh;
-
-        font-family: 'Utile-display';
-        font-size: 16pt;
-        font-weight: 300;
-        line-height: 1.2;
+        font-size: 21px;
     }
 
-    p, address {
-        margin: 0 0 16px;
-        font-style: normal;
+    ul {
+        margin: 16px 0;
+        padding-left: 40px;
     }
 
-    address {
-        margin-bottom: 2.8vh;
+    li {
+        margin: 4px 0;
     }
 
     a {
-        color: inherit;
-        text-decoration: none;
+        color: black;
     }
 
-    p a {
-        text-decoration: underline;
-        text-underline-offset: 2px;
+}
+
+.takeaway-content h1, .takeaway-content h2 {
+    margin: 0 0 32px;
+
+    font-family: Utile-display;
+    font-weight: 300;
+}
+
+.takeaway-content p, .takeaway-content .address {
+    margin: 16px 0;
+}
+
+.takeaway-partners {
+    display: flex;
+    justify-content: space-between;
+
+    margin: 12px 20px 56px;
+    
+    
+    img {
+        display: block;
+    
+        width: min(16vw, 86px);
     }
 }
 
-.footer-contact {
-    grid-area: contact;
-}
 
-.footer-hours {
-    grid-area: hours;
-}
-
-.footer-follow {
-    grid-area: follow;
-}
-
-.booking-button--footer {
+.takeaway-photos {
     display: grid;
-    grid-area: booking;
-    justify-self: start;
-
-    margin-top: 0;
-    margin-bottom: 52px;
+    gap: 46px;
+    
+    
+    img {
+        display: block;
+        object-fit: cover;
+    
+        width: 100%;
+        aspect-ratio: 3 / 2.2;
+    }
 }
 
 
 
-@media (min-width: 900px) {
+
+    /** Mobile menu booking button styling **/
+@media (max-width: 769px) {
+    .header-actions .booking-button-header {
+        padding: 14px 32px;
+
+        font-size: 16px;
+        color: black;
+        border-color: black;
+
+        &:hover {
+            color: var(--warm-beige);
+            background-color: black;
+            border-color: black;
+        }
+    }
+}
+
+@media (min-width: 770px) {
+    
+        /****       Global media CSS        ****/
+
+        /**     Global media header section      **/
     .header {
         justify-content: normal;
         padding: 3vw var(--page-padding);
     }
-
+    
     .header:has(.menu-toggle:checked) {
         background-color: transparent;
     }
@@ -504,8 +650,7 @@ footer {
 
     .header-logo {
         position: static;
-        z-index: auto;
-        max-height: 82px;
+        height: 82px;
     }
 
     .burger, .menu-toggle {
@@ -529,14 +674,20 @@ footer {
     .nav-menu {
         flex-direction: row;
         align-items: normal;
-        gap: 22px;
+        gap: clamp(10px, 1.5vw, 22px);
         margin-left: auto;
         padding-left: 2vw;
+        
+        .selected {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
 
         a {
             color: white;
-            font-size: 11pt;
+            font-size: min(1.6vw, 15px);
         }
+
     }
 
     .header-actions {
@@ -550,10 +701,37 @@ footer {
             filter: none;
         }
 
+        svg {
+            margin: 0 clamp(10px, 2.2vw, 36px);
+        }
     }
-}
 
-@media (min-width: 770px) {
+
+            /**      Global footer section      **/
+    footer {
+        grid-template-columns: 5fr 3fr 2fr;
+        grid-template-areas:
+            "contact hours follow"
+            "contact hours booking";
+
+        padding: 3.5vw var(--page-padding) 5vw;
+        font-size: 14px;
+
+        h2 {
+            font-size: clamp(18px, 10vw, 26px);
+        }
+    }
+
+    .booking-button-footer {
+        margin-top: max(4vw, 23px);
+        margin-bottom: 0;
+    }
+
+
+
+        /****       Main page media starts here         ****/
+
+        /**      Description section     **/
     .description-container {
         box-sizing: content-box;
         align-items: normal;
@@ -566,33 +744,35 @@ footer {
     }
 
     .description h1 {
-        font-size: clamp(18pt, 2vw, 28pt);
+        font-size: clamp(24px, 2vw, 38px);
     }
 
     .description .description-header {
-        font-size: 11pt;
+        font-size: 15px;
     }
 
     .description-text {
-        font-size: clamp(6pt, 2vw, 14pt);
+        font-size: clamp(8px, 2vw, 18px);
     }
 
-    .description .booking-button--description {
+    .description .booking-button-description {
         order: 0;
         margin: 60px 0 0;
     }
 
+
+        /**      Menu section (shared with menu page)    **/
     .menu-container {
         padding: 8vw 0 18vw;
     }
 
-    .menu-dropdown {
+    .menu-wrapper {
         width: 53vw;
         margin-left: 0;
         margin-right: 0;
     }
 
-    .menu-dropdown h1 {
+    .menu-wrapper h1 {
         margin-bottom: clamp(20px, 4.6vw, 80px);
     }
 
@@ -600,22 +780,65 @@ footer {
         margin-left: clamp(60px, 8vw, 280px);
     }
 
-    footer {
-        grid-template-columns: 5fr 3fr 2fr;
-        grid-template-areas:
-            "contact hours follow"
-            "contact hours booking";
 
-        padding: 3.5vw var(--page-padding) 5vw;
-        font-size: 10.5pt;
 
+
+        /****        Gallery page body starts here       ****/
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+        
+        column-gap: 4vw;
+        row-gap: 3vw;
+
+        padding: 180px 8vw 120px 12vw;
+    }
+
+
+
+
+        /****       Takeaway page body starts here       ****/
+    .takeaway-page {
+        padding-top: calc(32px + 16vw);
+    }
+    .takeaway-content {
+        margin: 0 auto calc(10vw - 60px);
+        padding-right: 50px;
+
+        width: min(42vw, 760px);
+        font-size: 16px;
+        letter-spacing: -0.5px;
+
+        
+        h1 {
+            font-size: clamp(26px, 2.4vw, 36px);
+        }
+    
         h2 {
-            font-size: clamp(14pt, 10vw, 20pt);
+            font-size: clamp(20px, 1.8vw, 28px);
         }
     }
 
-    .booking-button--footer {
-        margin-top: max(23px, 4vw);
-        margin-bottom: 0;
+
+    .takeaway-partners {
+        justify-content: flex-start;
+
+        gap: 3vw;
+        margin: clamp(36px, 19vw - 136px, 280px) 1.6vw 4vw;
+        /* J'emmerde celui qui a fait leur fluid engine */
+
+        img {
+            width: 4.6vw;
+        }
+    }
+
+    .takeaway-photos {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 8.5vw;
+        margin: 40px 4vw 0;
+
+        img {
+            aspect-ratio: 2 / 3;
+        }
     }
 }
