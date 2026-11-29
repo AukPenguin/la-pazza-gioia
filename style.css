@@ -24,7 +24,23 @@
 
 :root {
     --page-padding: 4vw;
-    --text-height-scale: 0.90;
+    --page-padding-wide: 6vw;
+    --subpage-padding-side: 6vw;
+    --subpage-padding-top: 180px;
+    --header-logo-height: 68px;
+
+    --paragraph-text-size: 14.5px;
+    --letter-spacing: -0.5px;
+    --line-height: 1.4;
+    --heading-size: 24px;
+    --subheading-size: 21px;
+    --heading-size-xl: clamp(26px, 2.4vw, 36px);
+
+    --content-width: min(42vw, 760px);
+    --image-gap: 12px;
+    --image-gap-xl: 8.5vw;
+    --image-landscape: 3 / 2.2;
+    --image-portrait: 2 / 3;
 
     --dark-brown: #2b2826;
     --warm-beige: #d1c9bd;
@@ -40,8 +56,12 @@ body {
     font-family: Fira-sans, Helvetica, Arial, sans-serif;
 }
 
-h1, h2, p, li, .address, .menu-accordion summary span, .booking-button {
-    scale: 1 var(--text-height-scale);
+h1, h2, p, li, .address, .menu-accordion summary span {
+    scale: 1 0.95;
+}
+
+.booking-button {
+    scale: 1 0.9;
 }
 
 
@@ -60,7 +80,7 @@ h1, h2, p, li, .address, .menu-accordion summary span, .booking-button {
     right: 0;
     z-index: 50;
 
-    padding: calc(var(--page-padding) + 2vw);
+    padding: var(--page-padding-wide);
 
     .social-icon {
         width: 16px;
@@ -73,7 +93,7 @@ h1, h2, p, li, .address, .menu-accordion summary span, .booking-button {
     z-index: 56;
     width: auto;
     max-width: 100%;
-    max-height: 68px;
+    max-height: var(--header-logo-height);
 }
 
 .header-menu {
@@ -86,7 +106,7 @@ h1, h2, p, li, .address, .menu-accordion summary span, .booking-button {
     align-items: center;
     flex: 1;
 
-    inset: calc(68px + 12vw) 0 0;
+    inset: calc(var(--header-logo-height) + 12vw) 0 0;
     z-index: 55;
     overflow: auto;
 
@@ -232,11 +252,11 @@ footer {
         "follow follow";
 
     box-sizing: border-box;
-    padding: 65px calc(var(--page-padding) + 2vw) 50px;
+    padding: 65px var(--page-padding-wide) 50px;
 
     color: var(--soft-white);
     font-size: 14px;
-    line-height: 1.4;
+    line-height: var(--line-height);
 
     h2 {
         margin: 0 0 3.4vh;
@@ -323,7 +343,7 @@ footer {
     
     h1 {
         font-family: 'Utile-display';
-        font-size: 24px;
+        font-size: var(--heading-size);
         font-weight: 300;
         line-height: 1.34;
 
@@ -374,7 +394,7 @@ footer {
 }
 
 
-    /**      Menu section     **/
+    /**      Menu section (shared with menu page)      **/
 .menu-container {
     display: flex;
     justify-content: center;
@@ -386,14 +406,10 @@ footer {
     color: #45403d;
 }
 
-#menu-page {
-    padding-top: clamp(100px, 22vw, 300px);
-}
-
 .menu-wrapper {
     width: 100%;
-    margin-left: calc(var(--page-padding) + 2vw);
-    margin-right: calc(var(--page-padding) + 2vw);
+    margin-left: var(--page-padding-wide);
+    margin-right: var(--page-padding-wide);
 }
 
 .menu-wrapper h1 {
@@ -444,7 +460,7 @@ footer {
     font-family: Utile-display;
     font-size: clamp(22px, 2.2vw, 28px);
     font-weight: 300;
-    line-height: 1.4;
+    line-height: var(--line-height);
 
     cursor: pointer;
     list-style: none;
@@ -465,7 +481,7 @@ footer {
     padding-bottom: 15px;
 
     font-size: 13px;
-    line-height: 1.4;
+    line-height: var(--line-height);
 }
 
 .menu-note, .menu-dish {
@@ -499,7 +515,12 @@ footer {
 
 
 
-    /****       Menu page body starts her (shared with menu page)       ****/
+    /****       Menu page body starts her       ****/
+
+#menu-page {
+    padding-top: clamp(var(--subpage-padding-top), 32vw, 300px);
+}
+
 
     /**    Background image under menu     **/
 .background-image22 {
@@ -516,18 +537,18 @@ footer {
 
 
     /****        Gallery page body starts here       ****/
-.gallery-container {
+.gallery-page {
     display: grid;
     box-sizing: border-box;
     grid-template-columns: minmax(0, 1fr);
     
-    gap: 12px;
-    padding: 180px 6vw 60px;
+    gap: var(--image-gap);
+    padding: var(--subpage-padding-top) var(--subpage-padding-side) 60px;
 
     background-color: var(--warm-beige);
 }
 
-.gallery-container img {
+.gallery-page img {
     display: block;
     object-fit: cover;
     
@@ -538,21 +559,22 @@ footer {
 
     /****       Takeaway page body starts here       ****/
 .takeaway-page {
-    padding: 180px 6vw 68px;
+    padding: var(--subpage-padding-top) var(--subpage-padding-side) 68px;
 
     background-color: var(--warm-beige);
 }
 
 .takeaway-content {
-    font-size: 15px;
-    line-height: 1.4;
+    font-size: var(--paragraph-text-size);
+    line-height: var(--line-height);
+    letter-spacing: var(--letter-spacing);
 
     h1 {
-    font-size: 24px;
+        font-size: var(--heading-size);
     }
 
     h2 {
-        font-size: 21px;
+        font-size: var(--subheading-size);
     }
 
     ul {
@@ -596,7 +618,7 @@ footer {
 }
 
 
-.takeaway-photos {
+.takeaway-images {
     display: grid;
     gap: 46px;
     
@@ -606,7 +628,147 @@ footer {
         object-fit: cover;
     
         width: 100%;
-        aspect-ratio: 3 / 2.2;
+        aspect-ratio: var(--image-landscape);
+    }
+}
+
+
+
+    /****       Catering page body starts here       ****/
+.catering-page {
+    padding: var(--subpage-padding-top) var(--subpage-padding-side) 120px;
+
+    background-color: var(--warm-beige);
+}
+
+.catering-content {
+    font-size: var(--paragraph-text-size);
+    line-height: var(--line-height);
+    letter-spacing: var(--letter-spacing);
+
+    margin-bottom: 46px;
+
+    h1 {
+        font-size: var(--heading-size);
+        font-weight: 300;
+        font-family: Utile-display;
+
+        margin: 0 0 32px;
+    }
+
+    a {
+        color: black;
+    }
+}
+
+.catering-images {
+    display: grid;
+    gap: var(--image-gap);
+    
+    
+    img {
+        display: block;
+        object-fit: cover;
+    
+        width: 100%;
+        aspect-ratio: var(--image-landscape);
+    }
+}
+
+
+
+    /****       Catering page body starts here       ****/
+.about-page {
+    display: grid;
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr);
+    
+    gap: var(--image-gap);
+    padding: var(--subpage-padding-top) var(--subpage-padding-side) 60px;
+
+    font-size: var(--paragraph-text-size);
+    line-height: var(--line-height);
+
+    margin-bottom: 46px;
+
+    background-color: var(--warm-beige);
+    
+    
+    p {
+        letter-spacing: var(--letter-spacing);
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+        font-weight: 300;
+        font-family: Utile-display;
+
+        margin: 24px 0 20px;
+    }
+
+    h2 {
+        font-size: var(--heading-size);
+        font-weight: 300;
+        font-family: Utile-display;
+
+        margin: 24px 0 26px;
+    }
+    
+}
+
+.about-page img {
+    display: block;
+    object-fit: cover;
+    
+    width: 100%;
+    aspect-ratio: 1.8 / 1;
+}
+
+
+
+
+    /****       Catering page body starts here       ****/
+.contact-page {
+    display: block;
+    text-align: center;
+
+    padding-top: 22vw;
+
+    font-size: var(--paragraph-text-size);
+    line-height: var(--line-height);
+    letter-spacing: var(--letter-spacing);
+    
+    background-color: var(--warm-beige);
+
+    .booking-button-contact {
+        margin-bottom: 50px;
+    }
+
+    h1 {
+        margin: 32px 0;
+
+        font-size: var(--heading-size);
+        font-weight: 300;
+        font-family: utile-display;
+    }
+
+    h2 {
+        font-size: var(--subheading-size);
+    }
+
+    a {
+        font-size: 12px;
+        color: black;
+    }
+
+    .contact-image {
+        aspect-ratio: 2.7 / 2;
+
+        background-image: var(--translucent-overlay), url("./assets/image/LaPazzaGioia_21.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
     }
 }
 
@@ -783,34 +945,33 @@ footer {
 
 
 
-        /****        Gallery page body starts here       ****/
-    .gallery-container {
+        /****        Gallery page media starts here       ****/
+    .gallery-page {
         grid-template-columns: repeat(2, 1fr);
         
         column-gap: 4vw;
         row-gap: 3vw;
 
-        padding: 180px 8vw 120px 12vw;
+        padding: var(--subpage-padding-top) 8vw 120px 12vw;
     }
 
 
 
 
-        /****       Takeaway page body starts here       ****/
+        /****       Takeaway page media starts here       ****/
     .takeaway-page {
         padding-top: calc(32px + 16vw);
     }
+
     .takeaway-content {
         margin: 0 auto calc(10vw - 60px);
         padding-right: 50px;
 
-        width: min(42vw, 760px);
-        font-size: 16px;
-        letter-spacing: -0.5px;
+        width: var(--content-width);
 
         
         h1 {
-            font-size: clamp(26px, 2.4vw, 36px);
+            font-size: var(--heading-size-xl);
         }
     
         h2 {
@@ -831,14 +992,105 @@ footer {
         }
     }
 
-    .takeaway-photos {
+    .takeaway-images {
         grid-template-columns: repeat(2, 1fr);
 
-        gap: 8.5vw;
+        gap: var(--image-gap-xl);
         margin: 40px 4vw 0;
 
         img {
-            aspect-ratio: 2 / 3;
+            aspect-ratio: var(--image-portrait);
         }
+    }
+
+
+
+
+        /****       Catering page media starts here       ****/
+    .catering-page {
+        padding-bottom: 50px;
+    }
+    
+    .catering-content {
+        margin: 0 auto calc(10vw - 60px);
+        padding-right: 50px;
+
+        width: var(--content-width);
+
+        
+        h1 {
+            font-size: var(--heading-size-xl);
+        }
+    }
+
+    .catering-images {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: var(--image-gap-xl);
+        margin: 40px 2vw 0;
+
+        img {
+            aspect-ratio: var(--image-portrait);
+        }
+    }
+
+
+
+        /****       Takeaway page media starts here       ****/
+    .about-page {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "image1 text1"
+            "text2 image2"
+            "image3 empty";
+        
+        row-gap: 1vw;
+
+        padding: 240px 0 60px;
+    }
+
+    .about-image1 {
+        grid-area: image1;
+    }
+
+    .about-image2 {
+        grid-area: image2;
+    }
+
+    .about-image3 {
+        grid-area: image3;
+    }
+
+    .about-text1 {
+        grid-area: text1;
+    }
+
+    .about-text2 {
+        grid-area: text2;
+    }
+
+    .empty {
+        grid-area: empty;
+    }
+
+    .about-text-wrapper {
+        
+        h1 {
+            font-size: clamp(30px, 3vw, 46px);
+        }
+    
+        h2 {
+            font-size: clamp(24px, 3vw, 38px)
+        }
+    }
+
+    .about-text1 {
+        padding-left: 6vw;
+        padding-right: 10vw;
+    }
+
+    .about-text2 {
+        padding-left: 12vw;
+        padding-right: 6vw;
     }
 }
